@@ -25,3 +25,14 @@ select employee_id,first_name,last_name,salary,department,
         Rank() Ove
         r(Partition by department order by salary desc ,employee_id )
 from employees
+
+--Rank all employees by salary, highest first.
+
+SELECT employee_id,
+       first_name,
+       last_name,
+       salary,
+       department,
+       RANK() OVER (ORDER BY salary DESC NULLS LAST) AS salary_rank
+FROM employees
+ORDER BY salary_rank, employee_id;
