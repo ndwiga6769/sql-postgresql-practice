@@ -36,3 +36,18 @@ SELECT employee_id,
        RANK() OVER (ORDER BY salary DESC NULLS LAST) AS salary_rank
 FROM employees
 ORDER BY salary_rank, employee_id;
+
+--For employees in First Aid, Movies and Computers hired on or 
+--before 31 December 2005, rank salaries within each department.
+
+SELECT employee_id,
+       first_name,
+       last_name,
+       salary,
+       department,
+       RANK() OVER (PARTITION BY department
+                    ORDER BY salary DESC NULLS LAST) AS salary_rank
+FROM employees
+WHERE department IN ('First Aid', 'Movies', 'Computers')
+  AND hire_date <= '2005-12-31'
+ORDER BY department, salary_rank, employee_id;
