@@ -5,7 +5,7 @@ select * from employees
 select * from regions
 select * from sales
 
-Task 2: Window functions refresher
+--Task 2: Window functions refresher
 
 --List each employee's ID, first name, department and hire date, numbering the rows by hire date.
 
@@ -16,3 +16,5 @@ from employees
 
 select employee_id,first_name,hire_date,department,Row_number() OVER(Partition by department ORDER BY hire_date, employee_id)
 from employees
+
+--Task 3: Ranking
