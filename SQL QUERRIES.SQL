@@ -18,3 +18,10 @@ select employee_id,first_name,hire_date,department,Row_number() OVER(Partition b
 from employees
 
 --Task 3: Ranking
+
+--Number the employees in each department from highest to lowest salary.
+
+select employee_id,first_name,last_name,salary,department, 
+        Rank() Ove
+        r(Partition by department order by salary desc ,employee_id )
+from employees
