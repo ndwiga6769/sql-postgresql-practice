@@ -72,3 +72,12 @@ select * from (
 		ORDER BY department, salary_rank, employee_id
 		)
 where salary_rank <= 3
+
+
+--Count the employees in each department, largest first.
+
+SELECT department,
+       COUNT(*) AS employee_count
+FROM employees
+GROUP BY department
+ORDER BY employee_count DESC, department;
