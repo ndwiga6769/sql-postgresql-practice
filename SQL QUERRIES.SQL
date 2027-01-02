@@ -81,3 +81,10 @@ SELECT department,
 FROM employees
 GROUP BY department
 ORDER BY employee_count DESC, department;
+
+--Find the employees with the fifth-ranked salary in each department.
+select * from (
+			select employee_id,first_name,salary,department,dense_Rank() Over(partition by department order by salary desc ) as salary_rank
+			from employees
+			) as rankings
+where salary_rank = 5
