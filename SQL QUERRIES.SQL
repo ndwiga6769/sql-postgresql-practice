@@ -107,6 +107,14 @@ select customer_id,customer_name,count_p,
 from customer_purchases
 order by count_p desc
 
+--Task 4: NTILE
+
+--Split all employees into five groups by salary.
+
+SELECT employee_id,first_name,last_name,salary,
+		NTILE(5) OVER(order by salary desc,employee_id) as salary_group
+FROM employees
+order by salary_group, salary desc
 
 
 
