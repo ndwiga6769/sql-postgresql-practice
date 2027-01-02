@@ -88,3 +88,25 @@ select * from (
 			from employees
 			) as rankings
 where salary_rank = 5
+
+--Using a CTE, count each customer's purchases. Then compare ROW_NUMBER, RANK and DENSE_RANK on those counts.
+
+with customer_purchases as (
+				select C.customer_id,C.customer_name,count(S.order_id) as count_p
+				from sales S
+				Join customers C
+				on C.customer_id = S.customer_id
+				group by 1,2
+				order by 3 desc
+				)
+
+select customer_id,customer_name,count_p,
+		ROW_NUMBER() Over(order by count_p desc),
+		Rank() Over(order by count_p desc),
+		Dense_rank() Over(order by count_p desc)
+from customer_purchases
+order by count_p desc
+
+
+
+
